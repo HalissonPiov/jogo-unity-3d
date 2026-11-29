@@ -42,6 +42,11 @@ public class UIManager : MonoBehaviour
     static readonly Color ButtonColor = new Color(0.2f, 0.15f, 0.36f, 0.92f);
     static readonly Color PrimaryColor = new Color(0.98f, 0.76f, 0.24f, 1f);
     static readonly Color PrimaryText = new Color(0.13f, 0.08f, 0.2f, 1f);
+#if UNITY_WEBGL
+    const string PauseKey = "P";   // no navegador o ESC sai da tela cheia
+#else
+    const string PauseKey = "ESC";
+#endif
 
     public Transform CanvasRoot { get; private set; }
     public bool HelpOpen => helpPanel != null && helpPanel.activeSelf;
@@ -234,12 +239,20 @@ public class UIManager : MonoBehaviour
 
         MakeButton(menuPanel.transform, "JOGAR", new Vector2(0.5f, 0.5f), new Vector2(0, -298), new Vector2(440, 78),
                    () => { GameManager.I.Audio.Play("select"); GameManager.I.StartGame(); }, "ENTER", true);
+#if UNITY_WEBGL
+        // no navegador nao da para fechar a pagina pelo jogo: sem o botao SAIR
+        MakeButton(menuPanel.transform, "COMO JOGAR", new Vector2(0.5f, 0.5f), new Vector2(-150, -392), new Vector2(270, 58),
+                   () => ShowHelp(true), "H");
+        MakeButton(menuPanel.transform, "HISTÓRIA", new Vector2(0.5f, 0.5f), new Vector2(150, -392), new Vector2(270, 58),
+                   () => GameManager.I.PlayIntro(), "T");
+#else
         MakeButton(menuPanel.transform, "COMO JOGAR", new Vector2(0.5f, 0.5f), new Vector2(-300, -392), new Vector2(270, 58),
                    () => ShowHelp(true), "H");
         MakeButton(menuPanel.transform, "HISTÓRIA", new Vector2(0.5f, 0.5f), new Vector2(0, -392), new Vector2(270, 58),
                    () => GameManager.I.PlayIntro(), "T");
         MakeButton(menuPanel.transform, "SAIR", new Vector2(0.5f, 0.5f), new Vector2(300, -392), new Vector2(270, 58),
                    () => Application.Quit(), "Q");
+#endif
 
         MakeText(menuPanel.transform, "Hálisson Piovezana e Luana Ferreira  ·  Computação Gráfica", 18, new Color(0.75f, 0.74f, 0.88f, 0.85f),
                  TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(1200, 26));
@@ -263,7 +276,7 @@ public class UIManager : MonoBehaviour
             { "K", "atirar livros" },
             { "L", "especial: gatinhos" },
             { "E", "máquina de suco" },
-            { "ESC", "pausar" },
+            { PauseKey == "P" ? "P" : "ESC / P", "pausar" },
         };
         for (int i = 0; i < keys.GetLength(0); i++)
         {
@@ -301,7 +314,7 @@ public class UIManager : MonoBehaviour
         AddBorder(box.gameObject, true);
         MakeText(box.transform, "PAUSADO", 64, Gold, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0, -70), new Vector2(600, 80));
         MakeText(box.transform, "O relógio está parado", 22, new Color(0.8f, 0.8f, 0.92f), TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0, -158), new Vector2(600, 30));
-        MakeButton(box.transform, "CONTINUAR", new Vector2(0.5f, 0.5f), new Vector2(0, 50), new Vector2(480, 70), () => GameManager.I.Resume(), "ESC", true);
+        MakeButton(box.transform, "CONTINUAR", new Vector2(0.5f, 0.5f), new Vector2(0, 50), new Vector2(480, 70), () => GameManager.I.Resume(), PauseKey, true);
         MakeButton(box.transform, "REINICIAR", new Vector2(0.5f, 0.5f), new Vector2(0, -36), new Vector2(480, 64), () => GameManager.I.Restart(), "R");
         MakeButton(box.transform, "COMO JOGAR", new Vector2(0.5f, 0.5f), new Vector2(0, -116), new Vector2(480, 64), () => ShowHelp(true), "H");
         MakeButton(box.transform, "MENU PRINCIPAL", new Vector2(0.5f, 0.5f), new Vector2(0, -196), new Vector2(480, 64), () => GameManager.I.BackToMenu(), "M");
