@@ -7,6 +7,13 @@ using UnityEngine;
 /// </summary>
 public class AudioManager : MonoBehaviour
 {
+#if UNITY_WEBGL && !UNITY_EDITOR
+    // Assets/Plugins/WebGL/AudioUnlock.jslib: libera o audio tambem pelo teclado
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    static extern void RumoAudioUnlockInit();
+    static bool unlockHooked;
+#endif
+
     public static AudioManager I { get; private set; }
 
     [Range(0f, 1f)] public float musicVolume = 0.35f;
@@ -21,6 +28,13 @@ public class AudioManager : MonoBehaviour
     void Awake()
     {
         I = this;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (!unlockHooked)
+        {
+            unlockHooked = true;
+            RumoAudioUnlockInit();
+        }
+#endif
         music = gameObject.AddComponent<AudioSource>();
         music.loop = true;
         music.playOnAwake = false;
