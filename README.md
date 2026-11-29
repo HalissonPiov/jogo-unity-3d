@@ -15,7 +15,6 @@
 <p align="center">
   <b>Sem instalar nada:</b> clique no botão e jogue direto no navegador.<br>
   <a href="#-como-jogar">Como jogar</a> ·
-  <a href="#-galeria">Galeria</a> ·
   <a href="#-elenco">Elenco</a> ·
   <a href="#-para-desenvolvedores">Rodar na Unity</a>
 </p>
