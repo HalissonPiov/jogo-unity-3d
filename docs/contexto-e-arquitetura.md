@@ -196,7 +196,7 @@ Cria o `Canvas` (Screen Space Overlay, referência 1920×1080) e o `EventSystem`
   - o corpo é um esqueleto 2D: coxa, canela, braço e antebraço são segmentos com espessura, cujos ângulos vêm de `POSES` (ombro/cotovelo e quadril/joelho, para o lado da frente e o de trás, mais `bob` e `lean`);
   - roupas e proporções vêm de `Spec`: camisa, jaqueta, calça, sapato, beca, `girth` (corpulência), `tall` e `chin` (quanto o cabelo comprido desce pelos ombros);
   - o lado de trás é desenhado mais escuro, para dar profundidade, e o contorno de 1 px é gerado pela dilatação do alfa;
-  - `professor.jpg` é quem entrega o diploma (`NPC/dean*`); `louco.jpg` é o personagem do evento da polícia; `professora.jpg` é a Adilg.
+  - `diretor.jpg` é quem entrega o diploma (`NPC/dean*`); `louco.jpg` é o personagem do evento da polícia; `professora.jpg` é a Adilg.
 - Objetos de cenário (`gen_tiles`, `gen_props`): mosaicos de chão por tema, paredes (tijolo, concreto, metal), plataformas e objetos desenhados por retângulos, com sombreamento e contorno.
 - Textos nos sprites: fonte pixel 3×5 própria, com acentos (`draw_text` no gerador).
 

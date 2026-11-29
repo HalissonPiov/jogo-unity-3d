@@ -380,7 +380,7 @@ def gen_characters():
         save(img, f"NPC/adilg{f}", pivot="bottom")
     for f, img in enumerate(C.louco_frames()):
         save(img, f"NPC/louco{f}", pivot="bottom")
-    # quem entrega o diploma e o professor (foto professor.jpg), de beca
+    # quem entrega o diploma e o diretor (foto diretor.jpg)
     for f, img in enumerate(C.dean_frames()):
         save(img, f"NPC/dean{f}", pivot="bottom")
     # banca examinadora da luta contra o TCC: escrevendo (2 quadros) e comemorando

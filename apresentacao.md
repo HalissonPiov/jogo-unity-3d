@@ -37,7 +37,7 @@ Tudo isso precisa acontecer em **15 minutos**. Se o relógio zerar, aparece **"G
 | Evento especial | `suspensao.png` → `retorno.png` | Personagem flutuando com "Me da prejuízo pra ver..." (5 s), viatura policial o leva embora e o fundo muda suavemente para `retorno.png` (5 s) |
 | Fase 3 — Laboratório | `laboratorio.png` | 15 inimigos (Eletrônica, Eletromagnetismo, Cálculo I, AEDs I, PAA) → chefe **Fundamentos Teóricos da Computação** |
 | Fase final — TCC | `cantina.png` | Chefe **TCC** (mais vida, ataques mais fortes, novos padrões) assistido por uma **banca examinadora**, depois ressurreição e **batalha de dança** com 12 setas (surpresa: não é mencionada na abertura) |
-| Formatura | `auditorio.png` | O professor entrega o diploma, fogos de artifício, "PARABÉNS! VOCÊ CHEGOU À FORMATURA!" e opção de reiniciar |
+| Formatura | `auditorio.png` | O diretor entrega o diploma, fogos de artifício, "PARABÉNS! VOCÊ CHEGOU À FORMATURA!" e opção de reiniciar |
 
 Logo no início de cada fase há uma placa do ICEA com o bloco: **Bloco E** (frente), **Bloco D** (trás) e **Bloco H** (laboratório).
 
@@ -57,9 +57,9 @@ Os inimigos caem do céu conforme o jogador avança e patrulham o trecho de chã
   - *Saltador* (FTC, Discreta): pula na direção do jogador.
   - *Atirador* (Cálculo I, Eletromagnetismo): mantém distância e atira integrais ou raios.
 - **Chefes intermediários:** pilhas de folhas maiores, com nota "0.0" em vermelho. Padrões: andar, investida, leque de projéteis, salto com onda de choque e chuva de provas. Abaixo de 50% de vida ficam "furiosos" (mais rápidos e com mais projéteis).
-- **Banca examinadora:** o professor (`professor.jpg`) e a professora (`professora.jpg`, aqui sem a fantasia de anjo, com o colete jeans da foto) sentados atrás de uma mesa com toalha "BANCA EXAMINADORA", papéis, garrafinhas de água e notebook. Ficam ao fundo da cantina anotando, comemoram a cada golpe acertado no TCC e vibram na aprovação.
+- **Banca examinadora:** o diretor (`diretor.jpg`) e a professora (`professora.jpg`, aqui sem a fantasia de anjo, com o colete jeans da foto) sentados atrás de uma mesa com toalha "BANCA EXAMINADORA", papéis, garrafinhas de água e notebook. Ficam ao fundo da cantina anotando, comemoram a cada golpe acertado no TCC e vibram na aprovação.
 - **TCC:** um volume encadernado azul com espiral e olhos vermelhos. Também invoca matérias. Ao morrer, ressuscita como fantasma roxo para a dança.
-- **Quem entrega o diploma:** o professor da foto `professor.jpg`, corpulento e de óculos, com a camiseta listrada bordô da foto e uma faixa dourada de formatura.
+- **Quem entrega o diploma:** o diretor do ICEA, feito a partir da foto `diretor.jpg`, corpulento e de óculos, com a camiseta listrada bordô da foto e uma faixa dourada de formatura.
 
 ## 5. Principais scripts
 

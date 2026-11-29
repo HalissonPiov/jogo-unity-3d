@@ -31,6 +31,10 @@ public class AudioManager : MonoBehaviour
             pool[i] = gameObject.AddComponent<AudioSource>();
             pool[i].playOnAwake = false;
         }
+        // Carrega todos os sons ja no inicio. No navegador (WebGL) um clip so
+        // toca depois de carregado, e o carregamento e assincrono.
+        foreach (var clip in Resources.LoadAll<AudioClip>("Audio"))
+            if (clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
     }
 
     void OnDestroy()
@@ -41,7 +45,7 @@ public class AudioManager : MonoBehaviour
     public void Play(string name, float volume = 1f, float pitchVariation = 0.05f)
     {
         var clip = Art.Clip(name);
-        if (clip == null) return;
+        if (clip == null || !EnsureLoaded(clip)) return;
         var src = pool[next];
         next = (next + 1) % pool.Length;
         src.clip = clip;
@@ -60,9 +64,39 @@ public class AudioManager : MonoBehaviour
         src.clip = clip;
         src.loop = true;
         src.volume = volume * sfxVolume;
-        src.Play();
+        PlayWhenReady(src);
         loops.Add(src);
         return src;
+    }
+
+    /// <summary>True se o clip ja pode tocar; senao pede o carregamento.</summary>
+    static bool EnsureLoaded(AudioClip clip)
+    {
+        if (clip.loadState == AudioDataLoadState.Loaded) return true;
+        if (clip.loadState == AudioDataLoadState.Unloaded || clip.loadState == AudioDataLoadState.Failed)
+            clip.LoadAudioData();
+        return false;
+    }
+
+    void PlayWhenReady(AudioSource src)
+    {
+        if (EnsureLoaded(src.clip)) src.Play();
+        else StartCoroutine(PlayWhenLoaded(src, src.clip));
+    }
+
+    /// <summary>Musicas/loops que ainda estao carregando comecam assim que ficarem prontos.</summary>
+    System.Collections.IEnumerator PlayWhenLoaded(AudioSource src, AudioClip clip)
+    {
+        float t = 0f;
+        while (clip.loadState != AudioDataLoadState.Loaded && t < 10f)
+        {
+            if (clip.loadState == AudioDataLoadState.Unloaded || clip.loadState == AudioDataLoadState.Failed)
+                clip.LoadAudioData();
+            t += Time.unscaledDeltaTime;
+            yield return null;
+        }
+        if (src != null && src.clip == clip && clip.loadState == AudioDataLoadState.Loaded && !src.isPlaying)
+            src.Play();
     }
 
     public void StopLoop(AudioSource src)
@@ -84,7 +118,7 @@ public class AudioManager : MonoBehaviour
         currentMusic = name;
         music.clip = clip;
         music.volume = musicVolume;
-        if (clip != null) music.Play();
+        if (clip != null) PlayWhenReady(music);
     }
 
     public void StopMusic()

@@ -10,6 +10,23 @@ using UnityEngine;
 /// </summary>
 public class PixelArtImporter : AssetPostprocessor
 {
+    /// <summary>
+    /// Sons em Resources/Audio: descomprimidos ao carregar e com "Preload Audio
+    /// Data" ligado. No WebGL isso e obrigatorio: o navegador nao toca um clip
+    /// que ainda nao foi carregado (o jogo ficava mudo na versao web).
+    /// </summary>
+    void OnPreprocessAudio()
+    {
+        string path = assetPath.Replace('\\', '/');
+        if (!path.Contains("/Resources/Audio/")) return;
+        var importer = (AudioImporter)assetImporter;
+        var s = importer.defaultSampleSettings;
+        s.loadType = AudioClipLoadType.DecompressOnLoad;
+        s.preloadAudioData = true;   // Unity 2022.2+ (o projeto usa 2022.3)
+        importer.defaultSampleSettings = s;
+        importer.loadInBackground = false;
+    }
+
     void OnPreprocessTexture()
     {
         var importer = (TextureImporter)assetImporter;

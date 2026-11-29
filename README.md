@@ -7,7 +7,7 @@
 <h3 align="center">⏰ 15 minutos. 🗺️ 4 fases. 🎓 1 diploma.<br>Você consegue se formar antes que o tempo acabe?</h3>
 
 <p align="center">
-  <a href="https://halissonpiov.github.io/jogo-unity-3d/">
+  <a href="https://halissonpiov.github.io/jogo-unity-3d/" target="_blank" rel="noopener noreferrer">
     <img src="docs/img/botao-jogar.png" alt="Jogar agora no navegador, grátis" width="360">
   </a>
 </p>
@@ -46,7 +46,7 @@ Atravesse o campus a pulos e livradas, derrote os **chefes de cada etapa**, sobr
 ## 🦸 Elenco
 
 <p align="center">
-  <img src="docs/img/herois.png" alt="Heróis: Hálisson, Luana, Adilg, o professor e os gatinhos" width="100%">
+  <img src="docs/img/herois.png" alt="Heróis: Hálisson, Luana, Adilg, o diretor e os gatinhos" width="100%">
 </p>
 <p align="center">
   <img src="docs/img/viloes.png" alt="Vilões: AEDs I, Cálculo I, FTC, AEDs II, Compiladores, Fundamentos Teóricos da Computação e TCC" width="100%">

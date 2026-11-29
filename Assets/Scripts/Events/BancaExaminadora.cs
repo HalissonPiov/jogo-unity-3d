@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Banca examinadora (o professor e a professora atras de uma mesa) que
+/// Banca examinadora (o diretor e a professora atras de uma mesa) que
 /// assiste a luta contra o TCC ao fundo da cantina. Fica anotando e
 /// comemora quando o jogador acerta o TCC e quando ele e aprovado.
 /// </summary>

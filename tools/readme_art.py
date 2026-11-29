@@ -266,7 +266,7 @@ def cast():
         ("Player/jogador1_idle0", "HÁLISSON", 3),
         ("Player/jogador2_idle0", "LUANA", 3),
         ("NPC/adilg0", "ADILG", 3),
-        ("NPC/dean0", "O PROFESSOR", 3),
+        ("NPC/dean0", "O DIRETOR", 3),
         ("Cats/cat_orange_run0", "GATINHOS", 3),
     ])
     herois.convert("RGB").save(os.path.join(OUT, "herois.png"), optimize=True)

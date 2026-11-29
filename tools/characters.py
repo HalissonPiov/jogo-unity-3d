@@ -44,7 +44,7 @@ HEADS = {
               (380, 340), (300, 356), (226, 340), (184, 290), (168, 220), (168, 140),
               (176, 50), (200, 0)],
     # oculos, cabelo curto; foto frontal (camiseta listrada bordo)
-    "professor": [(200, 10), (240, 16), (262, 42), (270, 80), (276, 114), (270, 150),
+    "diretor": [(200, 10), (240, 16), (262, 42), (270, 80), (276, 114), (270, 150),
                   (256, 184), (232, 208), (200, 216), (168, 208), (144, 184), (130, 150),
                   (122, 114), (128, 78), (140, 40), (164, 16)],
     "professora": [(270, 10), (350, 22), (410, 70), (440, 160), (450, 250), (430, 310),
@@ -378,9 +378,9 @@ SPECS = {
     "louco": Spec("louco", 22, skin=(176, 126, 98, 255), shirt=(34, 38, 46, 255),
                   jacket=(40, 44, 54, 255), pants=(66, 66, 74, 255), extra_top=4, bright=0.9,
                   top_color=(26, 20, 18, 255)),
-    # professor corpulento que entrega o diploma: camiseta listrada bordo
+    # diretor do ICEA, corpulento, que entrega o diploma: camiseta listrada bordo
     # da foto, com a faixa dourada de formatura por cima
-    "professor": Spec("professor", 24, skin=(204, 146, 116, 255), shirt=(128, 40, 54, 255),
+    "diretor": Spec("diretor", 24, skin=(204, 146, 116, 255), shirt=(128, 40, 54, 255),
                       stripes=(214, 190, 196, 255), stole=(226, 182, 60, 255), sleeve="short",
                       girth=8, pants=(44, 50, 70, 255), shoes=(24, 20, 22, 255), tall=4),
     # Adilg: tunica branca de anjo
@@ -408,7 +408,7 @@ def louco_frames():
 
 
 def dean_frames():
-    spec = SPECS["professor"]
+    spec = SPECS["diretor"]
     return [draw_character(spec, "idle0"), draw_character(spec, "give")]
 
 
@@ -432,7 +432,7 @@ def banca_frame(pose_left, pose_right):
     img = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
     table_top = 64
     # professores (so o tronco aparece acima da mesa)
-    for (spec, pose, x) in ((SPECS["professor"], pose_left, 62), (BANCA_PROFESSORA, pose_right, 148)):
+    for (spec, pose, x) in ((SPECS["diretor"], pose_left, 62), (BANCA_PROFESSORA, pose_right, 148)):
         fig = draw_character(spec, pose)
         hip_y = FOOT_Y - 26 + POSES[pose].get("bob", 0)
         img.alpha_composite(fig, (x - CX, table_top + 6 - hip_y))

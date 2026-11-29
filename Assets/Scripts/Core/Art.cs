@@ -158,6 +158,7 @@ public static class Art
         if (clips.TryGetValue(name, out var c)) return c;
         c = Resources.Load<AudioClip>("Audio/" + name);
         if (c == null) Debug.LogWarning("[Art] Audio nao encontrado: " + name);
+        else if (c.loadState == AudioDataLoadState.Unloaded) c.LoadAudioData();   // necessario no WebGL
         clips[name] = c;
         return c;
     }
