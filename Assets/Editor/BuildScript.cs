@@ -23,6 +23,21 @@ public static class BuildScript
     [MenuItem("Rumo à Formatura/Gerar build WebGL (GitHub Pages)")]
     public static void BuildWebGL()
     {
+#if UNITY_EDITOR_LINUX
+        // No Linux a Unity converte os sons para AAC (formato do WebGL) usando o
+        // ffmpeg do sistema. Sem ele a conversao falha em silencio e a build web
+        // sai SEM NENHUM SOM.
+        if (!HasProgram("ffmpeg") && !HasProgram("avconv"))
+        {
+            string msg = "O ffmpeg não está instalado, então a Unity não consegue converter os sons para o WebGL " +
+                         "e a build sairia sem áudio.\n\nInstale com:  sudo apt install ffmpeg\n" +
+                         "Depois, na Unity, clique com o botão direito em Assets/Resources/Audio → Reimport e gere a build de novo.";
+            Debug.LogError("[BuildScript] " + msg);
+            if (Application.isBatchMode) EditorApplication.Exit(1);
+            else EditorUtility.DisplayDialog("Rumo à Formatura", msg, "OK");
+            return;
+        }
+#endif
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
         PlayerSettings.WebGL.decompressionFallback = false;
         PlayerSettings.WebGL.template = "APPLICATION:Default";
@@ -31,6 +46,14 @@ public static class BuildScript
         PlayerSettings.defaultWebScreenHeight = 720;
         PlayerSettings.runInBackground = true;
         Build(BuildTarget.WebGL, BuildTargetGroup.WebGL, ArgPath("Build/WebGL"));
+    }
+
+    static bool HasProgram(string name)
+    {
+        string path = System.Environment.GetEnvironmentVariable("PATH") ?? "";
+        foreach (var dir in path.Split(System.IO.Path.PathSeparator))
+            if (dir.Length > 0 && System.IO.File.Exists(System.IO.Path.Combine(dir, name))) return true;
+        return System.IO.File.Exists("/usr/bin/" + name);
     }
 
     static string ArgPath(string fallback)

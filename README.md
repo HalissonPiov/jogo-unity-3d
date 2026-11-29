@@ -148,6 +148,7 @@ Atravesse o campus a pulos e livradas, derrote os **chefes de cada etapa**, sobr
 ### Publicar no GitHub Pages (jogar no navegador)
 
 1. Instale o módulo **WebGL Build Support** (Unity Hub → Installs → engrenagem da 2022.3.50f1 → Add modules).
+   - **No Linux, instale também o ffmpeg** (`sudo apt install ffmpeg`). A Unity usa o ffmpeg para converter os sons para o formato da web (AAC); sem ele, o jogo no navegador fica **sem som**. Se a Unity já estava aberta, clique com o botão direito em `Assets/Resources/Audio` → **Reimport** depois de instalar.
 2. Na Unity, use o menu **Rumo à Formatura → Gerar build WebGL (GitHub Pages)**. A build sai em `Build/WebGL`, já sem compressão, como o GitHub Pages exige.
 3. Publique no branch `gh-pages`:
 
